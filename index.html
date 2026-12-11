@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Boucherie Moderne Aylane</title>
-<meta name="description" content="Boucherie Moderne Aylane : viandes fraîches (bœuf, mouton, cabri, poulet, lapin), hygiène, livraison partout en Côte d'Ivoire, remises sur grosses commandes. Ferké, Bouna, Daloa, Abidjan.">
+<meta name="description" content="Boucherie Moderne Aylane : viande de qualité, fraîcheur garantie, excellent goût au rendez-vous. Bœuf, mouton, cabri, poulet, lapin. Livraison partout en Côte d'Ivoire. Ferké, Bouna, Daloa, Abidjan.">
 <meta name="theme-color" content="#4a0d12">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -85,6 +85,13 @@ section{padding:72px 0}
 .carte .txt{padding:18px 20px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
 .carte h3{font-size:24px;color:var(--bordeaux)}
 .carte p{font-size:14px;color:var(--gris)}
+.prix{list-style:none;display:grid;gap:6px;margin-top:2px}
+.prix li{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-size:13.5px;border-bottom:1px dashed #e4d2bb;padding-bottom:5px}
+.prix li span{color:var(--gris)}
+.prix li b{color:var(--rouge);font-family:var(--sans);font-weight:700;white-space:nowrap}
+.slogans{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.slogans span{background:rgba(255,255,255,.1);border:1px solid rgba(240,207,138,.45);color:var(--or-clair);border-radius:999px;padding:7px 16px;font-size:13.5px;font-weight:600}
+.slogans span::before{content:"✓ ";color:#7ee2a0}
 .carte .btn{margin-top:auto;padding:11px 18px;font-size:14px;justify-content:center;background:var(--bordeaux);color:#fff}
 .carte .btn:hover{background:var(--rouge)}
 
@@ -157,6 +164,7 @@ footer strong{font-family:var(--serif);color:var(--or-clair);font-size:18px;disp
         <a class="btn btn-wa" id="cta1" href="#"><svg viewBox="0 0 32 32" fill="currentColor"><path d="M16 3a13 13 0 0 0-11.1 19.7L3 29l6.5-1.8A13 13 0 1 0 16 3z"/><path fill="#25d366" d="M12 10.5c.5 2.5 3 5 5.5 5.5l1.3-1.3a.7.7 0 0 0 0-1l-1.6-1a.7.7 0 0 0-.9.1l-.6.6c-1-.4-2-1.4-2.4-2.4l.6-.6a.7.7 0 0 0 .1-.9l-1-1.6a.7.7 0 0 0-1 0z"/></svg>Commander sur WhatsApp</a>
         <a class="btn btn-ligne" href="#produits">Voir nos viandes</a>
       </div>
+      <div class="slogans" id="slogans"></div>
     </div>
     <div class="vitrine" aria-hidden="true"><span>🥩</span><span>🐑</span><span>🐐</span><span>🐔</span></div>
   </div>
@@ -166,7 +174,7 @@ footer strong{font-family:var(--serif);color:var(--or-clair);font-size:18px;disp
 
 <section id="produits">
   <div class="wrap">
-    <div class="titre rev"><div class="sur">Notre étal</div><h2>Nos viandes</h2><p>Touchez « Commander » : WhatsApp s'ouvre avec votre demande.</p></div>
+    <div class="titre rev"><div class="sur">Notre étal</div><h2>Nos viandes</h2><p>Prix en FCFA. Touchez « Commander » : WhatsApp s'ouvre avec votre demande.</p></div>
     <div class="grille" id="grille"></div>
   </div>
 </section>
@@ -207,24 +215,29 @@ footer strong{font-family:var(--serif);color:var(--or-clair);font-size:18px;disp
 var CONFIG = {
   nom: "Boucherie Moderne Aylane",
   titre: "Boucherie Moderne <em>Aylane</em>",
-  accroche: "Viandes fraîches, préparées dans le respect de l'hygiène. Bœuf, mouton, cabri, poulet, lapin et bien plus.",
-  whatsapp: "2250170345454",
-  telAffiche: "01 70 34 54 54",
+  accroche: "Bœuf, mouton, cabri, poulet, lapin et bien plus. Préparés dans le respect de l'hygiène.",
+  slogans: ["Viande de qualité", "Fraîcheur garantie", "Excellent goût au rendez-vous"],
+  whatsapp: "2250171345454",
+  telAffiche: "01 71 34 54 54",
   villes: ["Ferké", "Bouna", "Daloa", "Abidjan"],
   message: "Bonjour, je voudrais passer une commande.",
   messageGros: "Bonjour, je voudrais un devis pour une grosse commande.",
   photoHero: "",   /* ex: "photos/hero.jpg" (laisser vide pour le fond bordeaux) */
   produits: [
-    {nom: "Bœuf",   icone: "🐄", photo: ""},
-    {nom: "Mouton", icone: "🐑", photo: ""},
-    {nom: "Cabri",  icone: "🐐", photo: ""},
-    {nom: "Poulet", icone: "🐔", photo: ""},
-    {nom: "Lapin",  icone: "🐇", photo: ""},
+    {nom: "Bœuf", icone: "🐄", photo: "", prix: [["Sans os", "3 700 FCFA / kg"], ["Avec os", "3 400 FCFA / kg"]]},
+    {nom: "Mouton", icone: "🐑", photo: "", prix: [["Viande", "6 000 FCFA / kg"], ["Mouton entier", "dès 80 000 FCFA"]]},
+    {nom: "Cabri", icone: "🐐", photo: "", prix: [["Cabri entier", "dès 45 000 FCFA"]]},
+    {nom: "Poulet de chair", icone: "🐔", photo: "", prix: [["Le poulet", "dès 2 800 FCFA"]]},
+    {nom: "Poulet pondeuse", icone: "🐓", photo: "", prix: [["Le poulet", "dès 5 000 FCFA"]]},
+    {nom: "Lapin", icone: "🐇", photo: "", prix: [["Le lapin", "dès 10 000 FCFA"]]},
     {nom: "Autres viandes", icone: "🥩", photo: "", texte: "Une autre viande ? Demandez-nous."}
   ],
+
   atouts: [
-    {ic: "🥩", titre: "Fraîcheur",  texte: "Des viandes fraîches."},
-    {ic: "🧼", titre: "Hygiène",    texte: "Une boucherie moderne, où l'hygiène passe avant tout."},
+    {ic: "⭐", titre: "Viande de qualité", texte: "Une viande de qualité, pour tous vos repas."},
+    {ic: "🥩", titre: "Fraîcheur garantie", texte: "Des viandes fraîches, garanties."},
+    {ic: "😋", titre: "Excellent goût", texte: "L'excellent goût au rendez-vous."},
+    {ic: "🧼", titre: "Hygiène", texte: "Une boucherie moderne, où l'hygiène passe avant tout."},
     {ic: "🚚", titre: "Livraison partout en Côte d'Ivoire", texte: "Frais de livraison à la charge du client."},
     {ic: "💸", titre: "Remises sur grosses commandes", texte: "Plus la commande est importante, plus on peut négocier."}
   ]
@@ -245,7 +258,8 @@ var CONFIG = {
   $("cta4").href = base + encodeURIComponent(CONFIG.messageGros);
   if(CONFIG.photoHero){ $("hero").style.setProperty("--photo-hero", "url('"+CONFIG.photoHero+"')"); }
 
-  var mots = ["Fraîcheur","Hygiène","Livraison partout en Côte d'Ivoire","Remises sur grosses commandes"].concat(CONFIG.villes);
+  var mots = CONFIG.slogans.concat(["Livraison partout en Côte d'Ivoire","Remises sur grosses commandes"], CONFIG.villes);
+  $("slogans").innerHTML = CONFIG.slogans.map(function(t){return "<span>"+t+"</span>"}).join("");
   var ligne = mots.map(function(m){return m+'<b>✦</b>'}).join("");
   $("ruban").innerHTML = ligne + ligne + ligne + ligne;
 
@@ -256,7 +270,7 @@ var CONFIG = {
       ? '<div class="visuel" style="background-image:url(\''+p.photo+'\')"></div>'
       : '<div class="visuel" aria-hidden="true">'+p.icone+'</div>';
     var lien = base + encodeURIComponent("Bonjour, je voudrais commander : " + p.nom + ".");
-    return '<div class="carte rev">'+vis+'<div class="txt"><h3>'+p.nom+'</h3>'+(p.texte?'<p>'+p.texte+'</p>':'')+'<a class="btn" href="'+lien+'">Commander</a></div></div>';
+    return '<div class="carte rev">'+vis+'<div class="txt"><h3>'+p.nom+'</h3>'+(p.texte?'<p>'+p.texte+'</p>':'')+(p.prix?'<ul class="prix">'+p.prix.map(function(x){return '<li><span>'+x[0]+'</span><b>'+x[1]+'</b></li>'}).join("")+'</ul>':'')+'<a class="btn" href="'+lien+'">Commander</a></div></div>';
   }).join("");
 
   $("atouts").innerHTML = CONFIG.atouts.map(function(a){
