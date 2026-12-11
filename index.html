@@ -89,16 +89,6 @@ section{padding:72px 0}
 .prix li{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-size:13.5px;border-bottom:1px dashed #e4d2bb;padding-bottom:5px}
 .prix li span{color:var(--gris)}
 .prix li b{color:var(--rouge);font-family:var(--sans);font-weight:700;white-space:nowrap}
-.galerie{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
-.galerie figure{border-radius:18px;overflow:hidden;box-shadow:0 10px 26px rgba(74,13,18,.14);background:#fff}
-.galerie img{display:block;width:100%;height:210px;object-fit:cover}
-.galerie figcaption{padding:10px 14px;font-size:13.5px;color:var(--gris)}
-.avis{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
-.avis blockquote{background:#fff;border-radius:20px;padding:24px 22px;box-shadow:0 10px 28px rgba(74,13,18,.1);position:relative}
-.avis blockquote::before{content:"“";font-family:var(--serif);font-size:70px;line-height:.6;color:var(--or);display:block;margin-bottom:6px}
-.avis p{font-size:15px;font-style:italic}
-.avis cite{display:block;margin-top:14px;font-style:normal;font-weight:600;color:var(--rouge);font-size:14px}
-.avis cite small{display:block;font-weight:400;color:var(--gris)}
 .slogans{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
 .slogans span{background:rgba(255,255,255,.1);border:1px solid rgba(240,207,138,.45);color:var(--or-clair);border-radius:999px;padding:7px 16px;font-size:13.5px;font-weight:600}
 .slogans span::before{content:"✓ ";color:#7ee2a0}
@@ -189,25 +179,10 @@ footer strong{font-family:var(--serif);color:var(--or-clair);font-size:18px;disp
   </div>
 </section>
 
-<section id="galerie" style="display:none;padding-top:0">
-  <div class="wrap">
-    <div class="titre rev"><div class="sur">En images</div><h2>Nos viandes</h2></div>
-    <div class="galerie" id="galerie-liste"></div>
-  </div>
-</section>
-
 <section id="pourquoi" class="fond-sombre">
   <div class="wrap">
     <div class="titre rev"><div class="sur">Notre engagement</div><h2>Pourquoi nous choisir</h2></div>
     <div class="atouts" id="atouts"></div>
-  </div>
-</section>
-
-<section id="avis-section" style="display:none">
-  <div class="wrap">
-    <div class="titre rev"><div class="sur">Ils nous font confiance</div><h2>Avis de nos clients</h2></div>
-    <div class="avis" id="avis"></div>
-    <div class="cta-final"><a class="btn btn-wa" id="cta5" href="#">Donner mon avis sur WhatsApp</a></div>
   </div>
 </section>
 
@@ -258,13 +233,6 @@ var CONFIG = {
     {nom: "Autres viandes", icone: "🥩", photo: "", texte: "Une autre viande ? Demandez-nous."}
   ],
 
-  /* PHOTOS : mets tes vraies photos dans le dossier "photos" du dépôt, puis ajoute-les ici.
-     Exemple : {src: "photos/boeuf.jpg", legende: "Bœuf frais"} */
-  galerie: [],
-  /* AVIS : n'ajoute que de vrais avis de clients (avec leur accord).
-     Exemple : {texte: "Message du client", nom: "Prénom N.", ville: "Daloa"} */
-  temoignages: [],
-  messageAvis: "Bonjour, je voudrais donner mon avis sur la Boucherie Moderne Aylane.",
   atouts: [
     {ic: "⭐", titre: "Viande de qualité", texte: "Une viande de qualité, pour tous vos repas."},
     {ic: "🥩", titre: "Fraîcheur garantie", texte: "Des viandes fraîches, garanties."},
@@ -287,19 +255,6 @@ var CONFIG = {
   $("pied").textContent = CONFIG.nom;
   $("annee").textContent = new Date().getFullYear();
   ["cta1","cta2","cta3"].forEach(function(i){$(i).href = base + encodeURIComponent(CONFIG.message)});
-  $("cta5").href = base + encodeURIComponent(CONFIG.messageAvis);
-  if(CONFIG.galerie.length){
-    $("galerie").style.display = "";
-    $("galerie-liste").innerHTML = CONFIG.galerie.map(function(g){
-      return '<figure class="rev"><img loading="lazy" src="'+g.src+'" alt="'+(g.legende||"Viande fraîche")+'">'+(g.legende?'<figcaption>'+g.legende+'</figcaption>':'')+'</figure>';
-    }).join("");
-  }
-  if(CONFIG.temoignages.length){
-    $("avis-section").style.display = "";
-    $("avis").innerHTML = CONFIG.temoignages.map(function(t){
-      return '<blockquote class="rev"><p>'+t.texte+'</p><cite>'+t.nom+(t.ville?'<small>'+t.ville+'</small>':'')+'</cite></blockquote>';
-    }).join("");
-  }
   $("cta4").href = base + encodeURIComponent(CONFIG.messageGros);
   if(CONFIG.photoHero){ $("hero").style.setProperty("--photo-hero", "url('"+CONFIG.photoHero+"')"); }
 
